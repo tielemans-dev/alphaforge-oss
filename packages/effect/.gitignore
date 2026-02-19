@@ -1,0 +1,9 @@
+# Package files
+node_modules/
+dist/
+
+# Turborepo
+.turbo/
+
+# Build outputs
+*.tsbuildinfo

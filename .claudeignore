@@ -1,0 +1,13 @@
+.env
+.env.*
+.dev.vars*
+*.key
+*.pem
+node_modules/
+dist/
+.turbo/
+.output/
+.vinxi/
+.next/
+.wrangler/
+coverage/

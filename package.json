@@ -1,0 +1,66 @@
+{
+  "name": "alphaforge",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "dotenv": "^17.2.2",
+      "zod": "^4.1.13",
+      "typescript": "^5",
+      "@types/node": "^22.13.14",
+      "@trpc/server": "^11.7.2",
+      "@trpc/client": "^11.7.2",
+      "better-auth": "^1.4.9",
+      "alchemy": "^0.82.1",
+      "effect": "^3.19.14",
+      "@effect/schema": "^0.75.5",
+      "posthog-js": "^1.200.0",
+      "posthog-node": "^4.0.0",
+      "@sentry/cloudflare": "^9.0.0",
+      "@sentry/react": "^9.0.0",
+      "@sentry/vite-plugin": "^3.0.0"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "turbo -F web-oss dev",
+    "dev:all": "turbo dev",
+    "build": "turbo build",
+    "build:web": "turbo -F web-oss build",
+    "check-types": "turbo check-types",
+    "dev:native": "turbo -F native dev",
+    "dev:web": "turbo -F web-oss dev",
+    "db:push": "turbo -F @alphaforge/db db:push",
+    "db:studio": "turbo -F @alphaforge/db db:studio",
+    "db:generate": "turbo -F @alphaforge/db db:generate",
+    "db:migrate": "turbo -F @alphaforge/db db:migrate",
+    "deploy": "turbo -F @alphaforge/infra deploy",
+    "destroy": "turbo -F @alphaforge/infra destroy",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@alphaforge/env": "workspace:*",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.11",
+    "@cloudflare/workers-types": "^4.20251213.0",
+    "@alphaforge/config": "workspace:*",
+    "@types/node": "catalog:",
+    "husky": "latest",
+    "lint-staged": "latest",
+    "turbo": "^2.6.3",
+    "typescript": "catalog:",
+    "ultracite": "7.0.12"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
+      "bun x ultracite fix"
+    ]
+  },
+  "packageManager": "bun@1.2.21"
+}

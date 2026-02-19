@@ -1,0 +1,26 @@
+{
+  "name": "@alphaforge/effect",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@alphaforge/auth": "workspace:*",
+    "@alphaforge/db": "workspace:*",
+    "@alphaforge/env": "workspace:*",
+    "effect": "catalog:",
+    "@effect/schema": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@alphaforge/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
